@@ -1,0 +1,532 @@
+
+/* =====================================================================
+   REDE ESCOLAR DE MONITORAMENTO — FOLHA DE ESTILOS
+   Sistema de "zonas de cor": cada grande tema do site (Geral/Educação,
+   Qualidade do Ar, Queimadas) herda uma cor de acento diferente através
+   de variáveis CSS, aplicadas via seletor de irmãos gerais a partir do
+   título de cada seção (#qualidade / #queimadas). Assim, cards, títulos,
+   badges de ícone e faixas de destaque mudam de cor sozinhos conforme
+   o visitante avança pelo assunto — sem duplicar regras.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+/* ---------------------------------------------------------------------
+   1. TABELA DE CORES (tokens de design)
+   ---------------------------------------------------------------------
+   nome            hex        uso
+   verde-copa      #16302A    fundos escuros, header, rodapé, zona geral
+   verde-musgo     #3E6B52    acento da zona Geral/Educação
+   dourado-sol     #D9A62E    destaque universal (linha, foco, hover)
+   ceu-fumaca      #4C7C93    acento da zona Qualidade do Ar
+   ember           #C1440E    acento da zona Queimadas
+   bruma           #F3F1E7    fundo padrão da página
+   carvao          #2D2A25    texto principal
+   --------------------------------------------------------------------- */
+:root {
+    /* cor base */
+    --verde-copa:    #16302A;
+    --verde-musgo:   #3E6B52;
+    --dourado-sol:   #D9A62E;
+    --ceu-fumaca:    #4C7C93;
+    --ember:         #C1440E;
+    --bruma:         #F3F1E7;
+    --branco:        #FFFFFF;
+    --carvao:        #2D2A25;
+    --carvao-suave:  #726C60;
+    --linha:         #DEDACB;
+
+    /* zona ativa — padrão: Geral / Educação (verde) */
+    --acento-zona:        var(--verde-musgo);
+    --acento-zona-escura: var(--verde-copa);
+    --acento-zona-clara:  #E7EFE6;
+    --acento-zona-suave:  #D6E5D9;
+
+    /* tipografia */
+    --fonte-display: 'Fraunces', Georgia, serif;
+    --fonte-corpo:   'Work Sans', -apple-system, sans-serif;
+    --fonte-dado:    'IBM Plex Mono', monospace;
+
+    /* forma */
+    --raio: 10px;
+    --sombra: 0 10px 30px -12px rgba(22, 48, 42, 0.25);
+    --secao-y: clamp(3.5rem, 6vw, 6rem);
+    --secao-x: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* zona: QUALIDADE DO AR (azul-céu-fumaça) — do título #qualidade até #queimadas */
+#qualidade,
+#qualidade ~ .conteudo,
+#qualidade ~ .cards,
+#qualidade ~ .destaque {
+    --acento-zona:        var(--ceu-fumaca);
+    --acento-zona-escura: #1B3A47;
+    --acento-zona-clara:  #EAF2F5;
+    --acento-zona-suave:  #D2E5EA;
+}
+
+/* zona: QUEIMADAS (laranja-brasa) — do título #queimadas até o fim do assunto */
+#queimadas,
+#queimadas ~ .conteudo,
+#queimadas ~ .cards,
+#queimadas ~ .destaque,
+#queimadas ~ .alerta {
+    --acento-zona:        var(--ember);
+    --acento-zona-escura: #3E1A0C;
+    --acento-zona-clara:  #FBEFE7;
+    --acento-zona-suave:  #F3DAC7;
+}
+
+/* depois do bloco de Queimadas, Fontes e Conclusão voltam à zona geral (verde) */
+#queimadas ~ .fontes,
+#queimadas ~ .conclusao {
+    --acento-zona:        var(--verde-musgo);
+    --acento-zona-escura: var(--verde-copa);
+    --acento-zona-clara:  var(--bruma);
+    --acento-zona-suave:  #D6E5D9;
+}
+
+/* ---------------------------------------------------------------------
+   2. RESET BÁSICO
+   --------------------------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bruma);
+    color: var(--carvao);
+    font-family: var(--fonte-corpo);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+    font-family: var(--fonte-display);
+    color: var(--verde-copa);
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+p { color: var(--carvao-suave); }
+
+:focus-visible { outline: 3px solid var(--dourado-sol); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ---------------------------------------------------------------------
+   3. CABEÇALHO
+   --------------------------------------------------------------------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem var(--secao-x);
+    background: var(--verde-copa);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.15);
+}
+
+.logo img { 
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    
+}
+
+header nav ul { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
+
+header nav a {
+    color: var(--bruma);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.35rem 0.1rem;
+}
+
+header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--dourado-sol);
+    transition: width 0.25s ease;
+}
+
+header nav a:hover::after,
+header nav a:focus-visible::after { width: 100%; }
+
+/* ---------------------------------------------------------------------
+   4. HERO (#inicio .banner)
+   --------------------------------------------------------------------- */
+.banner {
+    background:
+        radial-gradient(ellipse at 20% -10%, rgba(217, 166, 46, 0.18), transparent 55%),
+        linear-gradient(160deg, var(--verde-copa) 0%, #0F211C 100%);
+    padding: clamp(3.5rem, 8vw, 7rem) var(--secao-x) var(--secao-y);
+    color: var(--bruma);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-radial-gradient(circle at 85% 20%,
+        rgba(255, 255, 255, 0.035) 0, rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px, transparent 34px);
+    pointer-events: none;
+}
+
+.banner .informacoes { max-width: 1180px; margin: 0 auto; position: relative; }
+
+.banner h1 {
+    color: var(--branco);
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    max-width: 18ch;
+    margin-bottom: 1.25rem;
+}
+
+.banner > .informacoes > p {
+    color: #CBD8CE;
+    max-width: 62ch;
+    font-size: 1.08rem;
+    margin-bottom: 3rem;
+}
+
+.banner .informacoes > section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
+.banner .informacoes > section > article {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    backdrop-filter: blur(2px);
+}
+
+/* ícones do hero — badge circular grande e bem visível */
+.banner .informacoes > section img {
+    width: 250px;
+    height: 150px;
+    padding: 12px;
+    border-radius: 10%;
+    background: rgba(217, 166, 46, 0.16);
+    border: 1px solid rgba(217, 166, 46, 0.35);
+}
+
+.banner .informacoes > section h2 { color: var(--branco); font-size: 1.05rem; margin-bottom: 0.4rem; }
+.banner .informacoes > section p { color: #B9C6BC; font-size: 0.92rem; }
+
+/* ---------------------------------------------------------------------
+   5. SEÇÕES GENÉRICAS DE TEXTO
+   --------------------------------------------------------------------- */
+.sobre, .conteudo, .curiosidades, .estatisticas,
+.titulo-secao, .conclusao {
+    padding: var(--secao-y) var(--secao-x);
+    background: var(--acento-zona-clara);
+    transition: background-color 0.3s ease;
+}
+
+.sobre, .conteudo, .curiosidades, .estatisticas, .conclusao {
+    max-width: 860px;
+    margin: 0 auto;
+    background: transparent;
+}
+
+/* os "blocos de leitura" (.conteudo, .cards, .titulo-secao) usam a
+   largura cheia para que o fundo da zona fique visível como faixa */
+.conteudo, .titulo-secao { max-width: none; }
+.conteudo > article, .titulo-secao > article { max-width: 860px; margin: 0 auto; }
+
+.titulo-secao { text-align: center; padding-bottom: 1rem; }
+
+.titulo-secao h2 {
+    color: var(--acento-zona-escura);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+    font-family: var(--fonte-dado);
+    margin-bottom: 0.75rem;
+}
+
+.titulo-secao p {
+    font-family: var(--fonte-display);
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    color: var(--carvao);
+    max-width: 46ch;
+    margin: 0 auto;
+}
+
+.sobre h2, .conteudo h2, .curiosidades h2,
+.estatisticas h2, .conclusao h2 {
+    margin-bottom: 1.1rem;
+    position: relative;
+    padding-left: 1.1rem;
+}
+
+.sobre h2::before, .conteudo h2::before, .curiosidades h2::before,
+.estatisticas h2::before, .conclusao h2::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.15em; bottom: 0.15em;
+    width: 4px;
+    background: var(--acento-zona);
+    border-radius: 2px;
+}
+
+.sobre p, .conteudo p, .curiosidades p, .estatisticas p { margin-bottom: 1rem; }
+
+.estatisticas ul, .cuidados ul, .conteudo ul {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+}
+
+.estatisticas li, .cuidados li, .conteudo li {
+    color: var(--carvao);
+    font-weight: 500;
+    padding-left: 0.2rem;
+}
+
+.conteudo li strong { color: var(--acento-zona-escura); }
+
+.curiosidades article p {
+    font-family: var(--fonte-display);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--verde-copa);
+    border-left: 3px solid var(--ceu-fumaca);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------
+   6. GRADE DE CARDS
+   --------------------------------------------------------------------- */
+.objetivos, .educacao, .acoes, .cards, .fontes {
+    padding: var(--secao-y) var(--secao-x);
+    background: var(--acento-zona-clara);
+}
+
+/* Educação Ambiental ganha sua própria leve identidade dentro da zona verde */
+.educacao {
+    --acento-zona-clara: #EEF3E4;
+    --acento-zona-suave: #DCE8CB;
+}
+
+.objetivos, .cards { text-align: center; }
+
+.objetivos > h2, .cards > h2, .educacao .titulo-secao h2,
+.acoes > article h2, .fontes > article h2 {
+    max-width: 700px;
+    margin: 0 auto 0.75rem;
+}
+
+.educacao .titulo-secao, .educacao .titulo-secao p { background: transparent; }
+
+.acoes > article, .fontes > article { text-align: center; max-width: 700px; margin: 0 auto; }
+.acoes > article p, .fontes > article p { color: var(--carvao-suave); }
+
+.container-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+    max-width: 1180px;
+    margin: 2.5rem auto 0;
+    text-align: left;
+}
+
+.card {
+    background: var(--branco);
+    border-radius: var(--raio);
+    padding: 2rem 1.6rem;
+    border-top: 4px solid var(--acento-zona);
+    box-shadow: var(--sombra);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px -14px rgba(22, 48, 42, 0.32); }
+
+/* imagens do card — badge circular grande, colorido conforme a zona */
+.card img {
+    width: 88px;
+    height: 88px;
+    padding: 18px;
+    border-radius: 50%;
+    background: var(--acento-zona-suave);
+    margin-bottom: 1.25rem;
+    object-fit: contain;
+}
+
+.card h3 { margin-bottom: 0.6rem; }
+.card p { font-size: 0.95rem; }
+
+/* ---------------------------------------------------------------------
+   7. FAIXAS DE DESTAQUE (CTA — .destaque)
+   --------------------------------------------------------------------- */
+.destaque {
+    background: linear-gradient(135deg, var(--acento-zona-escura), var(--verde-copa));
+    color: var(--bruma);
+    padding: clamp(3rem, 6vw, 4.5rem) var(--secao-x);
+    text-align: center;
+    position: relative;
+}
+
+.destaque::before {
+    content: "";
+    display: block;
+    width: 46px; height: 3px;
+    background: var(--dourado-sol);
+    margin: 0 auto 1.5rem;
+}
+
+.destaque article { max-width: 680px; margin: 0 auto; }
+.destaque h2 { color: var(--branco); margin-bottom: 0.85rem; }
+.destaque p { color: #D9DED9; }
+
+/* ---------------------------------------------------------------------
+   8. AVISO DE URGÊNCIA (.alerta)
+   --------------------------------------------------------------------- */
+.alerta {
+    background: var(--acento-zona-clara);
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+    padding: var(--secao-y) var(--secao-x);
+}
+
+.alerta > article {
+    max-width: 700px;
+    margin: 0 auto;
+    border-left: 4px solid var(--acento-zona);
+    padding-left: 1.5rem;
+}
+
+.alerta h2 { color: var(--acento-zona); margin-bottom: 1rem; }
+.alerta li { font-weight: 600; color: var(--carvao); padding: 0.35rem 0; }
+
+/* ---------------------------------------------------------------------
+   9. CUIDADOS COM A SAÚDE (tom fixo de névoa/céu)
+   --------------------------------------------------------------------- */
+.cuidados { background: #EAF1F3; padding: var(--secao-y) var(--secao-x); }
+.cuidados > article { max-width: 760px; margin: 0 auto; }
+.cuidados h2 { color: var(--ceu-fumaca); padding-left: 0; margin-bottom: 1.25rem; }
+.cuidados h2::before { display: none; }
+
+.cuidados li {
+    background: var(--branco);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px -6px rgba(76, 124, 147, 0.25);
+}
+
+/* ---------------------------------------------------------------------
+   10. RODAPÉ — imagens circulares
+   --------------------------------------------------------------------- */
+footer {
+    background: var(--verde-copa);
+    color: #BFCCC3;
+    padding: var(--secao-y) var(--secao-x) 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+}
+
+footer h3 {
+    color: var(--branco);
+    font-size: 1rem;
+    font-family: var(--fonte-dado);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+}
+
+footer p { color: #A8B7AD; font-size: 0.92rem; }
+
+/* selo de segurança — círculo grande e bem visível */
+footer > section:first-child img {
+    width: 56px;
+    height: 56px;
+    padding: 12px;
+    border-radius: 50%;
+    background: var(--branco);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    object-fit: contain;
+    margin-bottom: 0.9rem;
+}
+
+/* logos das fontes de dados — avatares circulares em linha */
+footer ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+    color: #BFCCC3;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+footer ul li img {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--branco);
+    object-fit: contain;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+footer nav a {
+    display: block;
+    padding: 0.3rem 0;
+    color: #BFCCC3;
+    transition: color 0.2s ease;
+}
+
+footer nav a:hover, footer nav a:focus-visible { color: var(--dourado-sol); }
+
+footer > section:last-child a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background: var(--verde-musgo);
+    color: var(--branco);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+footer > section:last-child a:hover { background: var(--dourado-sol); color: var(--verde-copa); }
+
+/* ---------------------------------------------------------------------
+   11. RESPONSIVO
+   --------------------------------------------------------------------- */
+@media (max-width: 720px) {
+    header { flex-direction: column; gap: 0.9rem; padding: 1rem var(--secao-x); }
+    header nav ul { gap: 1.1rem; flex-wrap: wrap; justify-content: center; }
+    .banner .informacoes > section { grid-template-columns: 1fr; }
+    .container-cards { grid-template-columns: 1fr; }
+    .card img { width: 76px; height: 76px; }
+}
